@@ -1,0 +1,41 @@
+saveOutputs: false
+cells:
+  - kind: 2
+    value: "SET SERVEROUTPUT ON;\r
+
+      \r
+
+      DECLARE\r
+
+      \    level_no NUMBER := 1;\r
+
+      BEGIN\r
+
+      \    LOOP\r
+
+      \        IF level_no <= 3 THEN\r
+
+      \            DBMS_OUTPUT.PUT_LINE('Gym Visit ' || level_no || ' -
+      REGULAR');\r
+
+      \        ELSE\r
+
+      \            DBMS_OUTPUT.PUT_LINE('Gym Visit ' || level_no || ' -
+      FREQUENT');\r
+
+      \        END IF;\r
+
+      \r
+
+      \        level_no := level_no + 1;\r
+
+      \r
+
+      \        EXIT WHEN level_no > 5;\r
+
+      \    END LOOP;\r
+
+      END;\r
+
+      /"
+    languageId: oracle-sql
