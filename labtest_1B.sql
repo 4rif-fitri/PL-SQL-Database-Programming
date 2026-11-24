@@ -12,6 +12,7 @@ begin
 		v_number := v_number + 1;
 	end LOOP;
 end;
+/
 
 CREATE table PRODUCT (
 	Prod_ID Number (5),
@@ -19,10 +20,13 @@ CREATE table PRODUCT (
 	Total_Sales Number (10,2),
 	Months_Sold Number (3)
 );
+/
 
 select * from PRODUCT;
+/
 
 delete PRODUCT where Prod_ID = 3001;
+/
 
 insert into PRODUCT 
 values(3001, 'Labtop', 5000, 2);
