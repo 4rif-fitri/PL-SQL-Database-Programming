@@ -1,0 +1,55 @@
+select * from EMPLOYEE;
+
+create or replace trigger trigger_updatee123
+after update of BASIC_SALARY on EMPLOYEE
+for each row
+begin
+
+	DBMS_OUTPUT.PUT_LINE('Old salary: ' || :OLD.BASIC_SALARY);
+	DBMS_OUTPUT.PUT_LINE('New salary: ' || :NEW.BASIC_SALARY);
+
+end;
+/
+
+INSERT INTO EMPLOYEE
+values(55, 'kaea', 1000, 500);
+
+update EMPLOYEE
+set BASIC_SALARY = 4000
+where EMP_ID = 55;
+
+SELECT line, position, text
+FROM USER_ERRORS
+WHERE name = 'TRIGGER_LOG'
+AND type = 'TRIGGER'
+ORDER BY sequence;
+
+SELECT trigger_name, status, triggering_event
+FROM USER_TRIGGERS
+WHERE table_name = 'EMPLOYEE';
+
+SELECT line, text
+FROM USER_SOURCE
+WHERE name = 'TRIGGER_LOG'
+AND type = 'TRIGGER'
+ORDER BY line;
+
+DESC LOG_TABLE;
+
+
+CREATE OR REPLACE TRIGGER TRIGGER_LOG
+AFTER UPDATE OF BASIC_SALARY ON EMPLOYEE
+BEGIN
+    INSERT INTO LOG_TABLE (USER_ID, LOGON_DATE)
+    VALUES (USER, SYSDATE);
+END;
+/
+
+ALTER TRIGGER TRIGGER_LOG COMPILE;
+
+SELECT trigger_name, status
+FROM USER_TRIGGERS
+WHERE table_name = 'EMPLOYEE';
+
+ALTER TRIGGER TRIGGER_LOG DISABLE;
+ALTER TRIGGER NAMA_TRIGGER DISABLE;
