@@ -19,7 +19,6 @@ create or replace package body package_employee as
 	begin
 		DBMS_OUTPUT.PUT_LINE(company_name);
 		DBMS_OUTPUT.PUT_LINE(department_name);
-
 	end;
 
 	procedure show_employee is
