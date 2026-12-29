@@ -382,7 +382,7 @@ CREATE OR REPLACE PACKAGE BODY student_management_pkg AS
         e_demo EXCEPTION;
     BEGIN
         DBMS_OUTPUT.PUT_LINE('Starting outer block.');
-
+    
         BEGIN
             DBMS_OUTPUT.PUT_LINE('Starting inner block.');
             RAISE e_demo;
@@ -600,3 +600,87 @@ COMMIT;
    END OF INTEGRATED PL/SQL PACKAGE PRACTICE FILE
 ===============================================================================
 */
+
+select * from student;
+
+declare
+    cursor c_student IS
+        select * from student;
+begin
+    OPEN c_student;
+    v_student;
+
+    loop
+
+        FETCH c_student INTO v_student;
+        EXIT WHEN c_student%NOTFOUND;
+
+    end loop;
+    
+end;
+/
+
+DECLARE
+    CURSOR c_student IS
+        SELECT *
+        FROM student_info;
+
+    v_student student_info%ROWTYPE;
+
+BEGIN
+    -- 1. UPDATE DATA
+    UPDATE student_info
+    SET marks = 95
+    WHERE student_id = 1001;
+
+    -- 2. OPEN CURSOR
+    OPEN c_student;
+
+    -- 3. FETCH DATA
+    LOOP
+        FETCH c_student INTO v_student;
+        EXIT WHEN c_student%NOTFOUND;
+
+        -- 4. DISPLAY DATA
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || v_student.student_id ||
+            ' | Name: ' || v_student.student_name ||
+            ' | Marks: ' || v_student.marks
+        );
+    END LOOP;
+
+    -- 5. CLOSE CURSOR
+    CLOSE c_student;
+
+END;
+/
+
+
+DECLARE
+    CURSOR c_student IS
+        SELECT * FROM student;
+
+    v_student student%ROWTYPE;
+
+BEGIN
+    OPEN c_student;
+
+    LOOP
+        FETCH c_student INTO v_student;
+
+        EXIT WHEN c_student%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            'ID: ' || v_student.student_id ||
+            ' | Last Name: ' || v_student.last_name ||
+            ' | First Name: ' || v_student.first_name ||
+            ' | Programme: ' || v_student.programme ||
+            ' | Phone: ' || v_student.phone ||
+            ' | Join Date: ' || v_student.join_date
+        );
+
+    END LOOP;
+
+    CLOSE c_student;
+END;
+/
