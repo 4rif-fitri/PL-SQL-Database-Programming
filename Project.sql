@@ -182,25 +182,25 @@ CREATE OR REPLACE PROCEDURE TIME_CHECK
     	v_time NUMBER;
 
 	BEGIN
-    	-- v_day := TO_CHAR(SYSDATE, 'DY', 'NLS_DATE_LANGUAGE=ENGLISH');
-    	-- v_time := TO_NUMBER(TO_CHAR(SYSDATE, 'HH24MI'));
+    	v_day := TO_CHAR(SYSDATE, 'DY', 'NLS_DATE_LANGUAGE=ENGLISH');
+    	v_time := TO_NUMBER(TO_CHAR(SYSDATE, 'HH24MI'));
 
-    	-- IF v_day IN ('MON', 'TUE', 'WED', 'THU', 'FRI') THEN
+    	IF v_day IN ('MON', 'TUE', 'WED', 'THU', 'FRI') THEN
 
-      --   	IF v_time < 800 OR v_time >= 1700 THEN
-      --       RAISE_APPLICATION_ERROR(-20010,'Operation only allowed from 8 AM to 5 PM.');
-      --   	END IF;
+        	IF v_time < 800 OR v_time >= 1700 THEN
+            RAISE_APPLICATION_ERROR(-20010,'Operation only allowed from 8 AM to 5 PM.');
+        	END IF;
 
-    	-- ELSIF v_day = 'SAT' THEN
+    	ELSIF v_day = 'SAT' THEN
 
-      -- 	IF v_time < 800 OR v_time >= 1200 THEN
-      --    	RAISE_APPLICATION_ERROR(-20011,'Saturday operation only allowed from 8 AM to 12 PM.');
-      -- 	END IF;
+      	IF v_time < 800 OR v_time >= 1200 THEN
+         	RAISE_APPLICATION_ERROR(-20011,'Saturday operation only allowed from 8 AM to 12 PM.');
+      	END IF;
 
-    	-- ELSE
-      --   RAISE_APPLICATION_ERROR(-20012,'System is closed on Sunday.');
+    	ELSE
+        RAISE_APPLICATION_ERROR(-20012,'System is closed on Sunday.');
 
-    	-- END IF;
+    	END IF;
 
     DBMS_OUTPUT.PUT_LINE('Business hours verified.');
 
